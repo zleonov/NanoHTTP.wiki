@@ -6,7 +6,7 @@ The "Hard" way:
 ---------------
 Without using a third party client to make HTTP calls in Java you would have to write code like this:
 
-```
+```Java
 final URL resource = ...
 final HttpURLConnection connection = (HttpURLConnection) resource.openConnection();
 
