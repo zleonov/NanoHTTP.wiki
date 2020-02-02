@@ -6,28 +6,26 @@ The "Hard" way:
 ---------------
 Without using a third party client to make HTTP calls in Java you would have to write code like this:
 
-```Java
+```java
 final URL resource = ...
 final HttpURLConnection connection = (HttpURLConnection) resource.openConnection();
 
 connection.setRequestMethod("GET");  // default
 
 try (final InputStream in = connection.getInputStream()) {  
-    
-    final ByteArrayOutputStream out = new ByteArrayOutputStream();
-    
-    int n;
-    byte[] buffer = new byte[1024];
-    while ((n = in.read(buffer, 0, buffer.length)) != -1)
-    out.write(buffer, 0, n);
- 
-    final byte[] bytes = out.toByteArray();
-    final String str = new String(bytes); //  platform's default charset
-    
-    System.out.println(str);
-    
+   final ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+   int n;
+   byte[] buffer = new byte[1024];
+   while ((n = in.read(buffer, 0, buffer.length)) != -1)
+      out.write(buffer, 0, n);
+
+   final byte[] bytes = out.toByteArray();
+   final String str = new String(bytes); //  platform's default charset
+
+   System.out.println(str);
 } catch (IOException e) {    
-    e.printStackTrace();
+   e.printStackTrace();
 }
 ```
 
