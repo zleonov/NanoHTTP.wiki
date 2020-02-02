@@ -1,5 +1,6 @@
 * [[Introduction|Home]]
-  * [[Introduction|Link1]]
+  * [[Introduction|Home#Link1]]
+  * [[Introduction|Home#Link2]]
   * [[Ordering|OrderingExplained]]
     * [[Creation|OrderingExplained#creation]]
     * [[Chaining|OrderingExplained#chaining]]
