@@ -21,9 +21,9 @@ try (final InputStream in = connection.getInputStream()) {
       out.write(buffer, 0, n);
 
    final byte[] bytes = out.toByteArray();
-   final String str = new String(bytes); //  platform's default charset
+   final String text = new String(bytes); //  platform's default charset
 
-   System.out.println(str);
+   System.out.println(text);
 } catch (final IOException e) {    
    e.printStackTrace();
 }
@@ -56,11 +56,10 @@ Now let's see what the same call would like with NanoHTTP.
 But if that still seems verbose, let's see how the fluent the NanoHTTP API is:
 
 ```java
-   try (final HttpResponse response = HttpClient.defaultClient().get(resource).send()){
-      final String text = response.getBody().asString();
-      System.out.println(text);
-   } catch (final HttpResponseException e) {
-      System.err.println(e.getMessage()); // the status-line returned by the server
-      System.err.println(e.getErrorMessage()); // the response message returned by the server
-   }
+   final URL resource = ...
+   
+   final String text = HttpClient.defaultClient().get(resource).send().getBody().asString();
+   System.out.println(text);
 ```
+
+Any exceptions will be propagated.
