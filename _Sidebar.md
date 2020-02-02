@@ -1,7 +1,1 @@
 * [[Introduction|Home]]
-  * [[Introduction|Home#Link1]]
-  * [[Introduction|Home#Link2]]
-  * [[Ordering|OrderingExplained]]
-    * [[Creation|OrderingExplained#creation]]
-    * [[Chaining|OrderingExplained#chaining]]
-    * [[Application|OrderingExplained#application]]
