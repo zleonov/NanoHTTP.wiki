@@ -58,7 +58,7 @@ But if that still seems verbose, let's see how fluent the NanoHTTP API is:
 ```java
 final URL resource = ...
    
-try (final HttpResponse response = HttpClient.defaultClient().get(resource).send()){
+try (final HttpResponse response = HttpClient.defaultClient().get(resource).send()) {
    System.out.println(response.getBody().asString());
 }
 ```
