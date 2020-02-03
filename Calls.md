@@ -37,26 +37,26 @@ Making a simple GET request
 Now let's see what the same call would like with NanoHTTP.
 
 ```java
-   final URL resource = ...
+final URL resource = ...
 
-   final HttpClient client = HttpClient.defaultClient();
-   final HttpRequest request = client.get(resource);
+final HttpClient client = HttpClient.defaultClient();
+final HttpRequest request = client.get(resource);
 
-   try (final HttpResponse response = request.send()) {
-      final ResponseBody body = response.getBody();
-      final String text = body.asString(); // will use the charset specified in the Content-Type header
-      System.out.println(text);
-   } catch (final HttpResponseException e) {
-      System.err.println(e.getMessage()); // the status-line returned by the server
-      System.err.println(e.getErrorMessage()); // the response message returned by the server
-   }
+try (final HttpResponse response = request.send()) {
+   final ResponseBody body = response.getBody();
+   final String text = body.asString(); // will use the charset specified in the Content-Type header
+   System.out.println(text);
+} catch (final HttpResponseException e) {
+   System.err.println(e.getMessage()); // the status-line returned by the server
+   System.err.println(e.getErrorMessage()); // the response message returned by the server
+}
    
 ```
 
 But if that still seems verbose, let's see how the fluent the NanoHTTP API is:
 
 ```java
-   final URL resource = ...
+final URL resource = ...
    
 try (final HttpResponse response = HttpClient.defaultClient().get(resource).send()){
    System.out.println(response.getBody().asString());
@@ -68,12 +68,12 @@ Any exceptions will be propagated.
 Making a simple POST request
 ----------------------------
 ```java
-   final URL resource = ...
+final URL resource = ...
    
-   final ByteArrayBody body = ByteArrayBody.encode("Hello, World!");
+final ByteArrayBody body = ByteArrayBody.encode("Hello, World!");
         
-   final HttpClient client = HttpClient.defaultClient();
-   try (final HttpResponse response = client.post(resource).setBody(body).setContentType("text/plain; charset=utf-8").send()) {
-      ...
-   }
+final HttpClient client = HttpClient.defaultClient();
+try (final HttpResponse response = client.post(resource).setBody(body).setContentType("text/plain; charset=utf-8").send()) {
+   ...
+}
 ```
