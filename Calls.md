@@ -53,7 +53,7 @@ try (final HttpResponse response = request.send()) {
    
 ```
 
-But if that still seems verbose, let's see how the fluent the NanoHTTP API is:
+But if that still seems verbose, let's see how fluent the NanoHTTP API is:
 
 ```java
 final URL resource = ...
