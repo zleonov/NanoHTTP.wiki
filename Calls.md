@@ -58,8 +58,9 @@ But if that still seems verbose, let's see how the fluent the NanoHTTP API is:
 ```java
    final URL resource = ...
    
-   final String text = HttpClient.defaultClient().get(resource).send().getBody().asString();
-   System.out.println(text);
+try (final HttpResponse response = HttpClient.defaultClient().get(resource).send()){
+   System.out.println(response.getBody().asString());
+}
 ```
 
 Any exceptions will be propagated.
@@ -72,6 +73,7 @@ Making a simple POST request
    final ByteArrayBody body = ByteArrayBody.encode("Hello, World!");
         
    final HttpClient client = HttpClient.defaultClient();
-   final HttpResponse response = client.post(resource).setBody(body).setContentType("text/plain; charset=utf-8").send();
-   ...
+   try (final HttpResponse response = client.post(resource).setBody(body).setContentType("text/plain; charset=utf-8").send()) {
+      ...
+   }
 ```
