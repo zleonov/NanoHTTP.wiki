@@ -10,6 +10,7 @@
             * [[form-data|]]
 * [[Processing Responses|]]
    * [[Reading Response Bodies|]]
+* [[Handling Errors|]]   
 * [[Configuring HttpClient|]]
 * [[HttpURLConection Idiosyncrasies|]]
 * [[FAQs|]]
