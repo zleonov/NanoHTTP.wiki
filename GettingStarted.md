@@ -21,7 +21,7 @@ try (final InputStream in = connection.getInputStream()) {
       out.write(buffer, 0, n);
 
    final byte[] bytes = out.toByteArray();
-   final String text = new String(bytes); //  platform's default charset
+   final String text = new String(bytes); // platform's default charset
 
    System.out.println(text);
 } catch (final IOException e) {    
